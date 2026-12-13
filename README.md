@@ -2,6 +2,8 @@
 
 基于 [Firefly](https://github.com/CuteLeaf/Firefly) 的中文博客主题。晨曦和月夜各有一张本地横幅，随系统或导航栏中的主题选项切换。支持移动端、全文搜索、文章归档与 RSS。
 
+[简单使用指南](https://replow.github.io/posts/welcome/) · [Markdown 写作](https://replow.github.io/posts/markdown/) · [首页与配色](https://replow.github.io/posts/appearance/) · [发布博客](https://replow.github.io/posts/github-pages/)
+
 [English](README.en.md) · [Firefly 功能文档](https://docs-firefly.cuteleaf.cn/) · [配置索引](src/config/README.md)
 
 | 晨曦 | 月夜 |
