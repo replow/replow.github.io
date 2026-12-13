@@ -1,0 +1,179 @@
+/* 哥伦比娅 · 晨曦与月夜。保留 Firefly 的色相滑块和系统主题切换。 */
+html:root {
+	--primary: oklch(49% 0.115 var(--hue));
+	--btn-content: var(--primary);
+	--page-bg: #eef2fc;
+	--card-bg: #fdfdff;
+	--float-panel-bg: var(--card-bg);
+	--deep-text: #24264a;
+	--moon-body: #45496b;
+	--moon-muted: #606889;
+	--moon-rose: #923c63;
+	--moon-petal: #f8eaf2;
+	--moon-shadow: #49598e17;
+	--moon-halo: #fffaff;
+	--line-divider: #cfd7ef;
+	--line-color: #bcc7e2;
+	--content-meta: var(--moon-muted);
+	--radius-large: 0.85rem;
+	--moon-serif: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+}
+
+html:root.dark {
+	--primary: oklch(80% 0.094 var(--hue));
+	--page-bg: #0c1024;
+	--card-bg: #171e39;
+	--card-bg-transparent: rgb(23 30 57 / var(--card-transparent-opacity, 0.6));
+	--deep-text: #eef1ff;
+	--moon-body: #ced6f2;
+	--moon-muted: #aab7dc;
+	--moon-rose: #ffafce;
+	--moon-petal: #40273e;
+	--moon-shadow: #02051955;
+	--moon-halo: #101533;
+	--line-divider: #343f65;
+	--line-color: #46527c;
+}
+
+/* Layout.astro 会在 body 上内联横幅高度。 */
+html[data-wallpaper-mode="banner"] body {
+	--banner-height-home: clamp(25rem, 35vw, 58vh) !important;
+	--banner-height-non-home: clamp(23.75rem, 28vw, 42vh) !important;
+}
+
+/* 只替换默认壁纸，用户自行配置的图片仍然有效。 */
+html.dark #banner-images-container img[src$="/columbina/dawn.webp"] {
+	content: url("../assets/images/columbina-night.webp");
+}
+
+#wallpaper-wrapper .banner-home-text-overlay {
+	right: 40%;
+}
+#wallpaper-wrapper .banner-title,
+#wallpaper-wrapper .banner-subtitle {
+	color: var(--deep-text);
+	font-family: var(--moon-serif);
+	text-shadow: 0 1px 5px var(--moon-halo), 0 0 24px var(--moon-halo) !important;
+}
+#wallpaper-wrapper .banner-title {
+	font-size: clamp(3rem, 6.3vw, 6.5rem);
+	font-style: italic;
+	font-weight: 500;
+	line-height: 1.1;
+	margin-bottom: 0.6rem;
+}
+#wallpaper-wrapper .banner-title::after {
+	content: "";
+	display: block;
+	width: min(70%, 17rem);
+	height: 1.5rem;
+	margin: 0.6rem auto 0;
+	background: currentColor;
+	mask: url("/columbina/divider.svg") center / contain no-repeat;
+}
+#wallpaper-wrapper #banner-subtitle {
+	font-size: clamp(1rem, 1.4vw, 1.35rem) !important;
+	letter-spacing: 0.55em;
+	padding-left: 0.55em;
+	font-weight: 600;
+}
+body:not(.is-home) #banner-dim-container {
+	background: linear-gradient(90deg, #10163544, #111634aa, #10163544);
+}
+#navbar a:has(.navbar-logo) > div {
+	--font-navbar-title: var(--moon-serif);
+	font-size: 1.5rem;
+	color: var(--deep-text);
+}
+.dark .navbar-logo {
+	filter: brightness(1.6);
+}
+html.enable-card-border .card-base {
+	box-shadow: 0 5px 18px var(--moon-shadow);
+}
+.card-base .text-90,
+.moon-profile .text-xl {
+	color: var(--deep-text);
+}
+.card-base .text-75 {
+	color: var(--moon-body);
+}
+.card-base .text-50,
+.moon-profile .text-neutral-400 {
+	color: var(--moon-muted);
+}
+.moon-profile {
+	background-image: radial-gradient(ellipse at top, var(--btn-regular-bg), transparent 70%);
+}
+.moon-profile > a:first-child {
+	width: 74%;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	margin: 0.8rem auto 1.2rem;
+	border: 4px solid var(--card-bg);
+	box-shadow: 0 0 0 1px var(--primary), 0 0 0 6px var(--card-bg), 0 0 0 7px var(--line-divider);
+}
+.moon-profile .text-xl,
+.post-card-wrapper .post-card-title,
+.banner-page-title {
+	font-family: var(--moon-serif);
+}
+.post-card-wrapper .post-card-title {
+	font-size: clamp(1.35rem, 1.8vw, 1.75rem);
+	line-height: 1.35;
+}
+.post-card-wrapper .post-card-title::before {
+	width: 0.8rem;
+	left: 0.85rem;
+	background-color: var(--moon-rose);
+	clip-path: polygon(50% 0, 66% 38%, 100% 50%, 66% 62%, 50% 100%, 34% 62%, 0 50%, 34% 38%);
+}
+.post-card-wrapper .pinned-btn,
+.card-base .post-card-bottom-tags .tag-item,
+.post-card-wrapper .post-meta-tags a {
+	color: var(--moon-rose);
+	background-color: var(--moon-petal);
+	border-radius: 0.6rem;
+}
+.post-card-wrapper .post-meta-tags a {
+	padding: 0.15rem 0.5rem;
+}
+.post-card-wrapper .post-card-title:hover,
+.card-base a.text-50:hover,
+.card-base .post-meta-tags a:hover,
+.card-base .post-card-bottom-tags a.tag-item:hover {
+	color: var(--primary);
+}
+.card-base .post-meta-tags a:hover,
+.card-base .post-card-bottom-tags a.tag-item:hover {
+	background-color: var(--btn-regular-bg-hover);
+}
+@media (max-width: 767px) {
+	html[data-wallpaper-mode="banner"] body {
+		--banner-height-home: clamp(23rem, 51svh, 32rem) !important;
+	}
+	#banner-images-container img[src$="/columbina/dawn.webp"] {
+		object-position: 67% 35% !important;
+	}
+	#wallpaper-wrapper .banner-home-text-overlay {
+		padding: 0 !important;
+	}
+	#wallpaper-wrapper .banner-title {
+		font-size: 9vw !important;
+	}
+	#wallpaper-wrapper #banner-subtitle {
+		font-size: 0.95rem !important;
+		letter-spacing: 0.3em;
+	}
+	#navbar a:has(.navbar-logo) > div {
+		font-size: 1.15rem;
+	}
+}
+@media (max-width: 1023px) {
+	body.is-home #banner-dim-container {
+		background: radial-gradient(ellipse 44% 33% at 30% 50%, color-mix(in srgb, var(--moon-halo) 55%, transparent), transparent);
+	}
+	html[data-wallpaper-mode="banner"] body.is-home #wallpaper-wrapper {
+		height: var(--banner-height-home) !important;
+	}
+}
