@@ -9,10 +9,10 @@ export const profileConfig: ProfileConfig = {
 	avatar: "/columbina/avatar.webp",
 
 	// 名字
-	name: "XiaYe",
+	name: "Columbina",
 
 	// 个人签名
-	bio: "Hello, I'm XiaYe.",
+	bio: "月下的歌声",
 
 	// 链接配置
 	// 已经预装的图标集：fa7-brands，fa7-regular，fa7-solid，material-symbols，simple-icons
@@ -24,13 +24,7 @@ export const profileConfig: ProfileConfig = {
 		{
 			name: "GitHub",
 			icon: "fa7-brands:github",
-			url: "https://github.com/CuteLeaf",
-			showName: false,
-		},
-		{
-			name: "Email",
-			icon: "fa7-solid:envelope",
-			url: "mailto:xiaye@msn.com",
+			url: "https://github.com/replow/columbina-astro",
 			showName: false,
 		},
 		{

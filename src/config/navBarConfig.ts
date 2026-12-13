@@ -105,12 +105,12 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		children: [
 			{
 				name: "GitHub",
-				url: "https://github.com/CuteLeaf/Firefly",
+				url: "https://github.com/replow/columbina-astro",
 				external: true,
 				icon: "fa7-brands:github",
 			},
 			{
-				name: "Gitee",
+				name: "Firefly 上游",
 				url: "https://gitee.com/CuteLeaf/Firefly",
 				external: true,
 				icon: "fa7-brands:gitee",

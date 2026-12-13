@@ -5,7 +5,7 @@ export const announcementConfig: AnnouncementConfig = {
 	title: "",
 
 	// 公告内容
-	content: "欢迎来到我的博客！这是一则示例公告。",
+	content: "欢迎来到月下。点击导航栏的太阳或月亮，可以切换晨曦与月夜。",
 
 	// 是否允许用户关闭公告
 	closable: true,

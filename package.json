@@ -1,5 +1,6 @@
 {
-  "name": "firefly",
+  "name": "columbina-astro",
+  "private": true,
   "type": "module",
   "version": "6.17.0",
   "engines": {
