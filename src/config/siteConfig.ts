@@ -11,20 +11,20 @@ const pages = resolvePageToggles({
 	// ── 社交 (Social) ──────────────────────────────────
 
 	// 友链页面开关
-	friends: true,
+	friends: false,
 	// 留言板页面开关，需要配置评论系统
 	guestbook: false,
 
 	// ── 我的 (My) ──────────────────────────────────
 
 	// 动态页面开关
-	dynamic: true,
+	dynamic: false,
 	// 项目展示页开关
-	projects: true,
+	projects: false,
 	// 相册页面开关
-	gallery: true,
+	gallery: false,
 	// 书签导航页面开关
-	booknav: true,
+	booknav: false,
 	// 哔哩哔哩追番页面开关
 	bilibili: false,
 	// 番组计划页面开关
@@ -42,17 +42,17 @@ const pages = resolvePageToggles({
 
 export const siteConfig: SiteConfig = {
 	// 站点标题
-	title: "Columbina",
+	title: "Replow",
 
 	// 站点副标题
 	subtitle: "月下的歌声",
 
 	// 站点 URL
-	site_url: "https://example.com",
+	site_url: "https://replow.github.io",
 
 	// 站点描述
 	description:
-		"Columbina 是基于 Astro 和 Firefly 的个人博客主题，提供晨曦与月夜两套配色。",
+		"Replow 的个人博客，使用 Columbina Astro 主题。",
 
 	// 站点关键词
 	keywords: [

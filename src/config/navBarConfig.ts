@@ -105,7 +105,7 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		children: [
 			{
 				name: "GitHub",
-				url: "https://github.com/replow/columbina-astro",
+				url: "https://github.com/replow",
 				external: true,
 				icon: "fa7-brands:github",
 			},

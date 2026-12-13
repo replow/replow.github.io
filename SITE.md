@@ -1,0 +1,18 @@
+# Replow 的博客
+
+https://replow.github.io/
+
+站点源码在 `site` 分支，发布工作流使用 Node.js 24 和项目锁定的 pnpm。提交到该分支会构建并发布站点。GitHub Pages 的 Source 建议设为 GitHub Actions。
+
+主题与网站共享 Git 历史。更新主题时先保存站点改动，再在站点源码目录执行以下命令。首次同步时添加远程仓库即可。
+
+```sh
+git switch site
+git remote add theme https://github.com/replow/columbina-astro.git
+git fetch theme main
+git merge theme/main
+pnpm install --frozen-lockfile
+pnpm build
+```
+
+检查站点地址、个人资料和发布分支，保留站点配置后再推送。原仓库的说明和许可证保存在 README.original.md 和 LICENSE.site。主题代码的 MIT 许可证见 LICENSE。

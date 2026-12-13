@@ -9,7 +9,7 @@ export const profileConfig: ProfileConfig = {
 	avatar: "/columbina/avatar.webp",
 
 	// 名字
-	name: "Columbina",
+	name: "Replow",
 
 	// 个人签名
 	bio: "月下的歌声",
@@ -24,7 +24,7 @@ export const profileConfig: ProfileConfig = {
 		{
 			name: "GitHub",
 			icon: "fa7-brands:github",
-			url: "https://github.com/replow/columbina-astro",
+			url: "https://github.com/replow",
 			showName: false,
 		},
 		{
