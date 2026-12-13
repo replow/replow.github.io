@@ -51,7 +51,7 @@ export const siteConfig: SiteConfig = {
 	site_url: "https://replow.github.io",
 
 	// 站点描述
-	description: "Columbina 的个人博客，收录哥伦比娅同人短篇与设计手记。",
+	description: "Columbina 主题使用指南，涵盖文章写作、外观配置与部署。",
 
 	// 站点关键词
 	keywords: [
