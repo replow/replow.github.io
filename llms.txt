@@ -5,6 +5,7 @@
 - [主页](https://replow.github.io/)
 - [归档](https://replow.github.io/archive/)
 - [关于我](https://replow.github.io/about/)
+- [动态](https://replow.github.io/dynamic/): 随手记下此刻的想法与日常。
 
 ## Recent Posts
 - [Columbina 简单使用指南](https://replow.github.io/posts/welcome/): 从下载主题到写出第一篇文章。用一份可复制的 Markdown 示例，学会设置封面、分类、置顶和文章网址。
