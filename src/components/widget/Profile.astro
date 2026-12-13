@@ -2,6 +2,11 @@
 import { Icon } from "astro-icon/components";
 import ImageWrapper from "@/components/common/ImageWrapper.astro";
 import { profileConfig } from "@/config/profileConfig";
+import {
+	getCategoryList,
+	getSortedPosts,
+	getTagList,
+} from "@/utils/content-utils";
 import { encodeMailto, MAILTO_ONCLICK_SCRIPT } from "@/utils/email-utils";
 import { url } from "@/utils/url-utils";
 
@@ -11,6 +16,16 @@ interface Props {
 }
 const { style } = Astro.props;
 const className = Astro.props.class;
+const [posts, categories, tags] = await Promise.all([
+	getSortedPosts(),
+	getCategoryList(),
+	getTagList(),
+]);
+const counters = [
+	{ label: "文章", href: "/archive/", count: posts.length },
+	{ label: "分类", href: "/categories/", count: categories.length },
+	{ label: "标签", href: "/tags/", count: tags.length },
+];
 ---
 
 <div class:list={["card-base", "moon-profile", "p-3", className]} style={style}>
@@ -93,4 +108,15 @@ const className = Astro.props.class;
             })(profileConfig.links[0])}
         </div>
   </div>
+  <nav class="moon-counts" aria-label="文章统计">
+    {counters.map(({ href, count, label }) => (
+      <a href={url(href)}><strong>{count}</strong>{label}</a>
+    ))}
+  </nav>
+  <nav class="moon-links" aria-label="博客导航">
+    <a href={url("/")}><Icon name="material-symbols:home" />主页</a>
+    <a href={url("/archive/")}><Icon name="material-symbols:archive" />归档</a>
+    <a href={url("/series/")}><Icon name="material-symbols:book-2-outline-rounded" />系列</a>
+    <a href={url("/about/")}><Icon name="material-symbols:info" />关于</a>
+  </nav>
 </div>

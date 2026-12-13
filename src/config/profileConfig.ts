@@ -9,7 +9,7 @@ export const profileConfig: ProfileConfig = {
 	avatar: "/columbina/avatar.webp",
 
 	// 名字
-	name: "Replow",
+	name: "Columbina",
 
 	// 个人签名
 	bio: "月下的歌声",
