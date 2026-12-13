@@ -10,68 +10,79 @@
   <generator uri="https://github.com/CuteLeaf/Firefly">Firefly v6.17.0</generator>
     <entry>
       <id>https://replow.github.io/posts/welcome/</id>
-      <title type="text">月下的歌声</title>
+      <title type="text">Columbina 简单使用指南</title>
       <published>2026-12-13T00:00:00.000Z</published>
       <updated>2026-12-13T00:00:00.000Z</updated>
       <author><name>Columbina</name></author>
       <link rel="alternate" href="https://replow.github.io/posts/welcome/"/>
-      <summary type="text">欢迎来到 Columbina 的博客。沿湖走一段，听一首没唱完的歌，再看看这片湖是怎么从清晨走到夜晚的。</summary>
-      <content type="html"><![CDATA[<p>欢迎来到 <a href="https://github.com/replow" target="_blank">Columbina</a> 的博客。</p>
-<p>湖边有一座小小的码头，船头挂着一口钟。每当哥伦比娅唱到最后一句，钟就响了。想知道她和船夫在等什么，可以先读这篇同人短篇<a href="/posts/the-last-note/">《哥伦比娅与最后一个音》</a>。</p>
-<p>如果你对这片湖的颜色更感兴趣，点一下右上角的太阳或月亮。晨曦和月夜各有一张横幅，选「跟随系统」就能让它们随设备的外观一起切换。</p>
-<section><h2>月下手记<a href="#月下手记"><span>#</span></a></h2><ul>
-<li><a href="/posts/dawn-and-moonlight/">同一片湖的两种光</a> 里藏着一个小小的观察游戏，先找出湖对岸的塔尖。</li>
-<li><a href="/posts/framing-the-moon/">给月亮留一点位置</a> 讲的是怎么把一张很宽的图装进手机屏幕，又让标题和人物都看得清。</li>
+      <summary type="text">从下载主题到写出第一篇文章。用一份可复制的 Markdown 示例，学会设置封面、分类、置顶和文章网址。</summary>
+      <content type="html"><![CDATA[<p>想试试这个主题？先在电脑上跑起来，然后写一篇《我的第一篇文章》。完成后，你会在首页看到自己的文章卡片，点开就能读到正文。</p>
+<section><h2>在本地启动博客<a href="#在本地启动博客"><span>#</span></a></h2><p>准备好 Git、Node.js 24 和 pnpm 12.23.0。打开终端，依次执行下面的命令。</p><div><figure><figcaption><span></span><span>Terminal window</span></figcaption><pre><code><div><div><div>1</div></div><div><span>git</span><span> </span><span>clone</span><span> </span><span>--single-branch</span><span> </span><span>--branch</span><span> </span><span>theme</span><span> </span><span>https://github.com/replow/replow.github.io.git</span><span> </span><span>columbina-astro</span></div></div><div><div><div>2</div></div><div><span>cd</span><span> </span><span>columbina-astro</span></div></div><div><div><div>3</div></div><div><span>pnpm</span><span> </span><span>install</span><span> </span><span>--frozen-lockfile</span></div></div><div><div><div>4</div></div><div><span>pnpm</span><span> </span><span>dev</span></div></div></code></pre><div><div></div><div></div></div></figure></div><p>打开终端显示的本地地址，通常是 <code>http://localhost:4321/</code>。保留这个窗口，再开一个终端，进入同一个 <code>columbina-astro</code> 目录。</p><div><div><div></div><div>下载哪个分支？</div></div><div><p><a href="https://github.com/replow/replow.github.io/tree/theme" target="_blank">theme 分支</a> 保存可复用的主题。这个演示站的 <code>site</code> 分支包含个人配置，<code>main</code> 则存放已生成的网页。</p></div></div></section>
+<section><h2>写第一篇文章<a href="#写第一篇文章"><span>#</span></a></h2><div><figure><figcaption><span></span><span>Terminal window</span></figcaption><pre><code><div><div><div>1</div></div><div><span>pnpm</span><span> </span><span>new-post</span><span> </span><span>hello-world</span></div></div></code></pre><div><div></div><div></div></div></figure></div><p>打开新生成的 <code>src/content/posts/hello-world.md</code>，把文件内容替换为下面的示例。两条 <code>---</code> 之间是文章信息，称为 Front Matter。第二条分隔线之后才是正文。</p><div><div><div><figure><figcaption></figcaption><pre><code><div><div><div>1</div></div><div><span>---</span></div></div><div><div><div>2</div></div><div><span>title</span><span>: </span><span>我的第一篇文章</span></div></div><div><div><div>3</div></div><div><span>published</span><span>: </span><span>2026-12-13</span></div></div><div><div><div>4</div></div><div><span>description</span><span>: </span><span>记录我搭建博客的第一天。</span></div></div><div><div><div>5</div></div><div><span>image</span><span>: </span><span>/columbina/dawn.webp</span></div></div><div><div><div>6</div></div><div><span>tags</span><span>: [</span><span>Astro</span><span>, </span><span>博客</span><span>]</span></div></div><div><div><div>7</div></div><div><span>category</span><span>: </span><span>日记</span></div></div><div><div><div>8</div></div><div><span>slug</span><span>: </span><span>hello-world</span></div></div><div><div><div>9</div></div><div><span>draft</span><span>: </span><span>false</span></div></div><div><div><div>10</div></div><div><span>pinned</span><span>: </span><span>false</span></div></div><div><div><div>11</div></div><div><span>---</span></div></div><div><div><div>12</div></div><div>
+</div></div><div><div><div>13</div></div><div><span>## 第一天</span></div></div><div><div><div>14</div></div><div>
+</div></div><div><div><div>15</div></div><div><span>今天我用 </span><span>**Columbina**</span><span> 搭好了自己的博客。</span></div></div><div><div><div>16</div></div><div>
+</div></div><div><div><div>17</div></div><div><span><span>-</span><span> 换一张喜欢的头像</span></span></div></div><div><div><div>18</div></div><div><span><span>-</span><span> 写下第一篇文章</span></span></div></div></code></pre><div><div></div><div></div></div></figure><div></div></div><span>展开</span><span>收起</span></div></div><p>把日期换成实际发布日期，保存后访问 <code>/posts/hello-world/</code>。想让这篇文章出现在首页上方的「置顶文章」里，把 <code>pinned</code> 改成 <code>true</code>，再回首页看一眼。</p></section>
+<section><h2>文章字段速查<a href="#文章字段速查"><span>#</span></a></h2>
+
+<table><thead><tr><th>字段</th><th>作用</th></tr></thead><tbody><tr><td><code>title</code></td><td>必填，显示在首页卡片和文章页的标题</td></tr><tr><td><code>published</code>、<code>updated</code></td><td>发布日期必填，修改日期可选，格式为 <code>YYYY-MM-DD</code></td></tr><tr><td><code>description</code></td><td>首页卡片上的摘要，适合写一两句话</td></tr><tr><td><code>image</code></td><td>封面图片，可以用本地路径或完整的 HTTPS 网址</td></tr><tr><td><code>category</code>、<code>tags</code></td><td>一个分类和一组标签，标签用方括号包起来</td></tr><tr><td><code>slug</code></td><td>地址中 <code>/posts/</code> 后面的部分，每篇文章应当唯一</td></tr><tr><td><code>draft</code></td><td>设为 <code>true</code> 时可以在开发环境预览，正式构建时会被排除</td></tr><tr><td><code>pinned</code></td><td>设为 <code>true</code> 时显示在置顶区</td></tr><tr><td><code>series</code>、<code>seriesOrder</code></td><td>系列名称和阅读次序，同一组文章使用相同的系列名</td></tr></tbody></table></section>
+<section><h2>封面和文章放在哪里<a href="#封面和文章放在哪里"><span>#</span></a></h2><p>多篇文章共用一张图时，可以把图片放进 <code>public</code>。例如 <code>public/columbina/dawn.webp</code> 在文章中写成 <code>/columbina/dawn.webp</code>，路径里省去 <code>public</code>。</p><p>如果一篇游记有很多照片，可以执行 <code>pnpm new-post travel/index</code>，再把照片放到生成的目录中。</p><div><figure><figcaption></figcaption><pre><code><div><div><div>1</div></div><div><span>src/content/posts/</span></div></div><div><div><div>2</div></div><div><span>├── hello-world.md</span></div></div><div><div><div>3</div></div><div><span>└── travel/</span></div></div><div><div><div>4</div></div><div><span><span>    </span></span><span>├── index.md</span></div></div><div><div><div>5</div></div><div><span><span>    </span></span><span>└── lake.webp</span></div></div></code></pre><div><div></div><div></div></div></figure></div><p>在 <code>travel/index.md</code> 的头部写 <code>image: ./lake.webp</code> 就能设为封面。想在正文里也展示它，可以写 <code>![清晨的湖面](./lake.webp)</code>。</p></section>
+<section><h2>自定义文章网址<a href="#自定义文章网址"><span>#</span></a></h2><p>新建脚本会根据文件名生成 <code>slug</code>。例如 <code>travel/index.md</code> 生成的是 <code>travel</code>，对应 <code>/posts/travel/</code>。想把网址改成 <code>/posts/lake-trip/</code>，只需将头部改为 <code>slug: lake-trip</code>。文章发布后尽量保留这个值，这样改标题时，读者收藏的链接仍然有效。</p></section>
+<section><h2>接下来可以做什么<a href="#接下来可以做什么"><span>#</span></a></h2><ul>
+<li><a href="/posts/markdown/">Markdown 写作示例</a> 展示表格、提示框和带高亮的代码块。</li>
+<li><a href="/posts/appearance/">自定义首页与深浅色模式</a> 讲解改站名、换头像和替换两套横幅。</li>
+<li><a href="/posts/github-pages/">用 GitHub Pages 发布博客</a> 带你把本地博客发布到自己的域名。</li>
 </ul></section>]]></content>
     </entry>
     <entry>
-      <id>https://replow.github.io/posts/dawn-and-moonlight/</id>
-      <title type="text">同一片湖的两种光</title>
+      <id>https://replow.github.io/posts/appearance/</id>
+      <title type="text">自定义首页与深浅色模式</title>
       <published>2026-12-13T00:00:00.000Z</published>
       <updated>2026-12-13T00:00:00.000Z</updated>
       <author><name>Columbina</name></author>
-      <link rel="alternate" href="https://replow.github.io/posts/dawn-and-moonlight/"/>
-      <summary type="text">切换晨曦和月夜时，试着盯住湖对岸的塔尖。天空换了颜色，歌声还留在原地。</summary>
-      <content type="html"><![CDATA[<p>切换外观前，先在横幅里找一找湖对岸最高的塔尖。它在标题和哥伦比娅之间。再点右上角的太阳或月亮，看看塔尖周围发生了什么。</p>
-<section><h2>晨曦<a href="#晨曦"><span>#</span></a></h2><p>天刚亮时，湖面最亮的地方在远处的云下。粉色从山的背面透过来，在水上铺成一条窄路。左侧的天空留得很空，深色的斜体标题便能直接落在上面。</p><p>往下看，文章卡片用了接近白色的底，标签上那一点酒红取意于发间的缎带。即使把横幅滚出屏幕，还能在正文旁边找到这抹颜色。</p></section>
-<section><h2>月夜<a href="#月夜"><span>#</span></a></h2><p>到了夜里，最亮的地方移到了人物身后的月牙。白羽边缘亮起来，另一边的群山几乎隐入夜空。原先的深色标题也跟着变成了银白色。</p><p>文章区同样保留了两层深浅。页面是深靛蓝，卡片略亮，读完一段再抬眼，很容易找到下一篇的开头。</p></section>
-<section><h2>试着换个画幅<a href="#试着换个画幅"><span>#</span></a></h2><p>把浏览器窗口慢慢收窄，远处的山会先离开画面。手机屏幕里，月牙、侧脸和标题靠得更近了。下一篇<a href="/posts/framing-the-moon/">《给月亮留一点位置》</a>记录了这张长横幅在窄屏上的取景方法。</p></section>]]></content>
+      <link rel="alternate" href="https://replow.github.io/posts/appearance/"/>
+      <summary type="text">改了站名，为什么横幅还是 Columbina？逐项找到导航栏、个人资料和首页标题的配置，再给晨曦和月夜换上自己的图片。</summary>
+      <content type="html"><![CDATA[<p>首页有几处看起来相同的文字，分别来自不同的配置。比如你可以把博客叫作「月下札记」，让横幅显示「写给夜晚」，同时保留自己的昵称。下面按页面位置逐一修改。</p>
+<section><h2>改站名、横幅和头像<a href="#改站名横幅和头像"><span>#</span></a></h2><p>在 <code>src/config/</code> 里找到下列文件。表格中的点号表示配置的层级，例如 <code>navbar.title</code> 指的是 <code>navbar</code> 对象里的 <code>title</code>。</p>
+
+<table><thead><tr><th>页面位置</th><th>文件</th><th>要改的字段</th></tr></thead><tbody><tr><td>浏览器标签和站点简介</td><td><code>siteConfig.ts</code></td><td><code>title</code>、<code>subtitle</code>、<code>description</code></td></tr><tr><td>导航栏左上角</td><td><code>siteConfig.ts</code></td><td><code>navbar.title</code>、<code>navbar.logo</code></td></tr><tr><td>首页大标题和副标题</td><td><code>backgroundWallpaper.ts</code></td><td><code>common.homeText.title</code>、<code>common.homeText.subtitle</code></td></tr><tr><td>个人资料卡</td><td><code>profileConfig.ts</code></td><td><code>name</code>、<code>bio</code>、<code>avatar</code>、<code>links</code></td></tr><tr><td>侧栏位置与组件</td><td><code>sidebarConfig.ts</code></td><td><code>position</code>、<code>leftComponents</code>、<code>rightComponents</code></td></tr></tbody></table><p>横幅的副标题是数组。只放一句话时，也要保留方括号，例如 <code>subtitle: ["记录生活与代码"]</code>。</p><p>把头像保存到 <code>public/columbina/me.webp</code>，然后在 <code>profileConfig.ts</code> 中把 <code>avatar</code> 改为 <code>"/columbina/me.webp"</code>。资料卡会把图片裁成圆形，建议用主体居中的方图。关于页的正文可以直接编辑 <code>src/content/spec/about.md</code>。</p></section>
+<section><h2>分别替换晨曦与月夜横幅<a href="#分别替换晨曦与月夜横幅"><span>#</span></a></h2><p>最简单的做法是准备两张构图相近的 WebP 图片，保留原文件名替换下面两个文件。</p>
+
+<table><thead><tr><th>模式</th><th>图片文件</th></tr></thead><tbody><tr><td>晨曦</td><td><code>public/columbina/dawn.webp</code></td></tr><tr><td>月夜</td><td><code>src/assets/images/columbina-night.webp</code></td></tr></tbody></table><p>浅色横幅由 <code>backgroundWallpaper.ts</code> 中的 <code>src.desktop</code> 和 <code>src.mobile</code> 指定。切换到深色时，<code>src/styles/columbina.css</code> 会匹配以 <code>/columbina/dawn.webp</code> 结尾的图片，再换成月夜横幅。</p><div><div><div></div><div>改文件名后，深色横幅没有切换？</div></div><div><p>在样式表中搜索 <code>dawn.webp</code>，同时更新深色模式和手机裁切用的选择器。如果月夜图片也改了名字，记得修改 <code>content: url(...)</code> 中相对于样式表的路径。</p></div></div></section>
+<section><h2>调整夜间配色<a href="#调整夜间配色"><span>#</span></a></h2><p>在 <code>siteConfig.ts</code> 的 <code>themeColor</code> 中把 <code>defaultMode</code> 设为 <code>"light"</code>、<code>"dark"</code> 或 <code>"system"</code>。访客也可以用导航栏上的太阳或月亮按钮自行切换。</p><p>两套颜色都在 <code>src/styles/columbina.css</code> 中。想让夜间卡片偏蓝，同时保持白天的颜色，可以只修改 <code>html:root.dark</code> 里对应的变量。</p><div><figure><figcaption></figcaption><pre><code><div><div><div>1</div></div><div><span>html</span><span><span>:root</span><span>.dark</span></span><span> {</span></div></div><div><div><div>2</div></div><div><span>  </span><span>--page-bg</span><span>: </span><span>#</span><span>0b1228</span><span>;</span></div></div><div><div><div>3</div></div><div><span>  </span><span>--card-bg</span><span>: </span><span>#</span><span>192645</span><span>;</span></div></div><div><div><div>4</div></div><div><span>  </span><span>--deep-text</span><span>: </span><span>#</span><span>f1f4ff</span><span>;</span></div></div><div><div><div>5</div></div><div><span>  </span><span>--moon-rose</span><span>: </span><span>#</span><span>ffc2da</span><span>;</span></div></div><div><div><div>6</div></div><div><span>}</span></div></div></code></pre><div><div></div><div></div></div></figure></div><p>依次检查页面底色、文章卡片、标题和标签。再把浏览器缩到手机宽度。如果人物被裁掉，找到 <code>max-width: 767px</code> 下的 <code>object-position: 67% 35%</code>。把第一个数值调大，画面就会露出更多右侧内容。</p></section>]]></content>
     </entry>
     <entry>
-      <id>https://replow.github.io/posts/framing-the-moon/</id>
-      <title type="text">给月亮留一点位置</title>
+      <id>https://replow.github.io/posts/github-pages/</id>
+      <title type="text">用 GitHub Pages 发布博客</title>
       <published>2026-12-13T00:00:00.000Z</published>
       <updated>2026-12-13T00:00:00.000Z</updated>
       <author><name>Columbina</name></author>
-      <link rel="alternate" href="https://replow.github.io/posts/framing-the-moon/"/>
-      <summary type="text">一张宽度约为高度三倍的横幅，放进竖屏手机还能留下什么？从哥伦比娅的侧脸和月牙开始取景。</summary>
-      <content type="html"><![CDATA[<p>桌面上，哥伦比娅站在画面右侧，左边有一整片湖可以放标题。把同一张图铺满手机横幅时，左右两边都会被裁掉。如果始终从正中间取景，湖对岸的城堡还在，人物却快要离开屏幕了。</p>
-<section><h2>先找两个参照点<a href="#先找两个参照点"><span>#</span></a></h2><p>第一个是眼前的白色面纱。它贴近画面的右边时，人物面向的方向还需要一块空地。</p><p>第二个是月牙。它可以贴近标题，但最亮的弧线如果刚好穿过字母，夜间的白色文字就很难读清。</p></section>
-<section><h2>把取景框向右移<a href="#把取景框向右移"><span>#</span></a></h2><p>这套主题在窄屏下使用以下取景参数，省略了具体的选择器。</p><div><figure><figcaption></figcaption><pre><code><div><div><div>1</div></div><div><span>object-fit: cover;</span></div></div><div><div><div>2</div></div><div><span>object-position: 67% 35%;</span></div></div></code></pre><div><div></div><div></div></div></figure></div><p>横向的 <code>67%</code> 表示图片宽度的 67% 处对齐容器宽度的 67% 处。把这个值调大，取景框就会往原图右侧移动。纵向同理，只有图片在相应方向上超出了容器，调整才会有明显效果。</p></section>
-<section><h2>最后读一遍标题<a href="#最后读一遍标题"><span>#</span></a></h2><p>试试把屏幕宽度依次调到 320、390 和 820 像素，分别切换晨曦与月夜。先看面纱有没有被裁掉，再从左到右读一遍标题和副标题。若某个字刚好落在亮斑上，可以像这里一样，只在文字背后加一层柔和的渐变，让其余画面保留原来的光线。</p></section>]]></content>
+      <link rel="alternate" href="https://replow.github.io/posts/github-pages/"/>
+      <summary type="text">把本地的 Columbina 博客发布到用户名.github.io，配置自动构建，并排查工作流跳过、页面 404 和搜索无结果的问题。</summary>
+      <content type="html"><![CDATA[<p>这篇教程接着<a href="/posts/welcome/">简单使用指南</a>往下做。假设你已经克隆了 <code>theme</code> 分支，能在本地打开博客，现在要发布到自己的 GitHub 用户主页。</p>
+<p>下文用 <code>octocat</code> 举例。请把命令和配置里的 <code>octocat</code> 全部换成你的 GitHub 用户名。</p>
+<section><h2>1. 创建站点仓库<a href="#1-创建站点仓库"><span>#</span></a></h2><p>在 GitHub 新建一个公开的空仓库，命名为 <code>octocat.github.io</code>。不要勾选自动生成 README、许可证或 .gitignore。进入仓库的 <strong>Settings → Pages</strong>，在 <strong>Build and deployment → Source</strong> 选择 <strong>GitHub Actions</strong>。</p><div><div><div></div><div>已经有网站？</div></div><div><p>以下步骤用于新建空仓库。已有同名仓库时，先备份并核对现有分支和部署方式，避免覆盖原网站。</p></div></div></section>
+<section><h2>2. 设置网址并预览<a href="#2-设置网址并预览"><span>#</span></a></h2><p>打开 <code>src/config/siteConfig.ts</code>，将 <code>site_url</code> 改为 <code>"https://octocat.github.io"</code>。这个值会影响 RSS 和站点地图中的链接。再按照<a href="/posts/appearance/">首页配置教程</a>替换个人资料、头像和社交链接。</p><p>在项目根目录运行下面两条命令。</p><div><figure><figcaption><span></span><span>Terminal window</span></figcaption><pre><code><div><div><div>1</div></div><div><span>pnpm</span><span> </span><span>build</span></div></div><div><div><div>2</div></div><div><span>pnpm</span><span> </span><span>preview</span></div></div></code></pre><div><div></div><div></div></div></figure></div><p>打开终端显示的预览地址，检查首页、文章页和搜索。搜索索引由正式构建生成，修改文章后要重新执行 <code>pnpm build</code> 才能在预览中搜到新内容。检查完按 <code>Ctrl+C</code> 退出预览。</p></section>
+<section><h2>3. 首次推送<a href="#3-首次推送"><span>#</span></a></h2><p>先运行 <code>git branch --show-current</code> 和 <code>git remote -v</code>。如果当前分支是 <code>theme</code>，且 <code>origin</code> 指向主题来源仓库，执行下面三行。已经按照主题 README 将分支改名为 <code>main</code>、远程仓库改名为 <code>upstream</code> 的读者，只需添加自己的 <code>origin</code>。</p><div><figure><figcaption><span></span><span>Terminal window</span></figcaption><pre><code><div><div><div>1</div></div><div><span>git</span><span> </span><span>branch</span><span> </span><span>-m</span><span> </span><span>main</span></div></div><div><div><div>2</div></div><div><span>git</span><span> </span><span>remote</span><span> </span><span>rename</span><span> </span><span>origin</span><span> </span><span>upstream</span></div></div><div><div><div>3</div></div><div><span>git</span><span> </span><span>remote</span><span> </span><span>add</span><span> </span><span>origin</span><span> </span><span>https://github.com/octocat/octocat.github.io.git</span></div></div></code></pre><div><div></div><div></div></div></figure></div><p>接下来提交文章和站点配置。若你还替换了 <code>public</code> 下的头像或横幅，记得一并提交图片。</p><div><figure><figcaption><span></span><span>Terminal window</span></figcaption><pre><code><div><div><div>1</div></div><div><span>git</span><span> </span><span>add</span><span> </span><span>src</span><span> </span><span>public</span></div></div><div><div><div>2</div></div><div><span>git</span><span> </span><span>diff</span><span> </span><span>--cached</span><span> </span><span>--stat</span></div></div><div><div><div>3</div></div><div><span>git</span><span> </span><span>commit</span><span> </span><span>-m</span><span> </span><span>"feat: publish my Columbina blog"</span></div></div><div><div><div>4</div></div><div><span>git</span><span> </span><span>push</span><span> </span><span>-u</span><span> </span><span>origin</span><span> </span><span>main</span></div></div></code></pre><div><div></div><div></div></div></figure></div><p>打开仓库的 <strong>Actions</strong> 页面，找到 <strong>Publish personal site</strong>。等 <code>build</code> 和 <code>deploy</code> 都显示绿色对勾后，访问 <code>https://octocat.github.io/</code>。以后每次将文章推送到 <code>main</code>，工作流都会重新生成网站。</p></section>
+<section><h2>4. 排查常见问题<a href="#4-排查常见问题"><span>#</span></a></h2>
+
+<table><thead><tr><th>现象</th><th>检查方法</th></tr></thead><tbody><tr><td>构建任务被跳过</td><td>查看仓库名是否为 <code>用户名.github.io</code>。主题的发布工作流只为这种根域名站点运行</td></tr><tr><td>推送后没有发布记录</td><td>确认推送到了 <code>main</code>，并且仓库已启用 Actions</td></tr><tr><td>首页返回 404</td><td>查看 Pages 的 Source 和最近一次 <code>deploy</code> 的日志，确认访问的是部署记录给出的网址</td></tr><tr><td>本地可见的文章在线上消失</td><td>检查文章头部的 <code>draft</code>，再确认 Markdown 文件已经提交</td></tr><tr><td>图片在本地正常，线上缺失</td><td>检查文件名大小写、图片是否提交，以及 <code>public</code> 路径是否误写进了网址</td></tr></tbody></table><p>本教程适用于从 <code>theme</code> 分支新建的站点。演示站自身通过 <code>site</code> 分支发布，使用的是另一套工作流。</p></section>]]></content>
     </entry>
     <entry>
-      <id>https://replow.github.io/posts/the-last-note/</id>
-      <title type="text">哥伦比娅与最后一个音</title>
+      <id>https://replow.github.io/posts/markdown/</id>
+      <title type="text">Markdown 写作示例</title>
       <published>2026-12-13T00:00:00.000Z</published>
       <updated>2026-12-13T00:00:00.000Z</updated>
       <author><name>Columbina</name></author>
-      <link rel="alternate" href="https://replow.github.io/posts/the-last-note/"/>
-      <summary type="text">渡船每晚九点离岸。可自从湖边多了一个唱歌的少女，船夫总要迟上片刻，等她把最后一个音唱完。</summary>
-      <content type="html"><![CDATA[<blockquote><p>《原神》同人短篇，故事为虚构。</p></blockquote>
-<p>渡船每晚九点离岸。老船夫把钟挂在船头，听见第九声，就从木桩上解下缆绳。</p>
-<p>这几天，他总要迟上片刻。</p>
-<p>湖边来了一个唱歌的少女。她坐在码头尽头，鞋尖刚好挨着水面。她唱到最后一句时，钟声恰好响起，等钟声停了，曲子也就断在那里。</p>
-<p>老船夫听了六个晚上，始终没等到最后一个音。</p>
-<p>第七晚，他把钟舌裹进了自己的旧围巾。</p>
-<p>九点到了。岸边的灯一盏接一盏地熄灭。少女唱到熟悉的地方，照旧停了下来。</p>
-<p>“今天怎么不响了？”她问。</p>
-<p>“等你唱完。”</p>
-<p>哥伦比娅偏过头，发间一根白羽落在水上。小小的涟漪把月亮推到船底，又送回她脚边。</p>
-<p>“可我也在等你呀。”</p>
-<p>老船夫愣了半晌，才伸手解开围巾。铜钟轻轻一晃，响了一声。</p>
-<p>少女笑了。她从那声余韵里接起下一段，调子轻快得很，连船上的孩子都跟着用脚跟敲起了甲板。</p>
-<p>那晚的渡船迟了整整一首歌。</p>
-<p>第二天，老船夫把钟往岸边挪了三尺。</p>]]></content>
+      <link rel="alternate" href="https://replow.github.io/posts/markdown/"/>
+      <summary type="text">对照 Markdown 源码和页面实际效果，学习插入链接、图片、表格、提示框和带高亮的代码块。</summary>
+      <content type="html"><![CDATA[<p>打开 <a href="/posts/welcome/">简单使用指南</a> 中创建的 <code>hello-world.md</code>，把下方示例粘贴到第二条 <code>---</code> 之后。每段源码下方都能看到它在 Columbina 里的实际效果。</p>
+<section><h2>标题、强调和链接<a href="#标题强调和链接"><span>#</span></a></h2><p>文章标题已经由 <code>title</code> 生成。正文从 <code>##</code> 二级标题开始，下一层使用 <code>###</code>。标题符号和文字之间留一个空格。</p><div><figure><figcaption></figcaption><pre><code><div><div><div>1</div></div><div><span>今晚的 </span><span>**写作计划**</span><span> 是整理一篇游记。</span></div></div><div><div><div>2</div></div><div><span>想看之前的文章，可以打开</span><span>[</span><span>归档</span><span>]</span><span><span>(</span><span>/archive/</span><span>)</span></span><span>。</span></div></div></code></pre><div><div></div><div></div></div></figure></div><p>今晚的 <strong>写作计划</strong> 是整理一篇游记。
+想看之前的文章，可以打开<a href="/archive/">归档</a>。</p></section>
+<section><h2>用表格整理清单<a href="#用表格整理清单"><span>#</span></a></h2><p>分隔行里的冒号控制对齐方式。下面把数量靠右，方便逐行比较。</p><div><figure><figcaption></figcaption><pre><code><div><div><div>1</div></div><div><span>| 素材 | 数量 |</span></div></div><div><div><div>2</div></div><div><span>| :--- | ---: |</span></div></div><div><div><div>3</div></div><div><span>| 横幅 | 2 |</span></div></div><div><div><div>4</div></div><div><span>| 头像 | 1 |</span></div></div></code></pre><div><div></div><div></div></div></figure></div>
+
+<table><thead><tr><th>素材</th><th>数量</th></tr></thead><tbody><tr><td>横幅</td><td>2</td></tr><tr><td>头像</td><td>1</td></tr></tbody></table></section>
+<section><h2>在正文中插入图片<a href="#在正文中插入图片"><span>#</span></a></h2><p>图片的写法比普通链接多一个感叹号。方括号中写清图片的内容，方便使用屏幕阅读器的读者理解。</p><div><figure><figcaption></figcaption><pre><code><div><div><div>1</div></div><div><span>![</span><span>月牙旁的一颗星</span><span>]</span><span><span>(</span><span>/columbina/moon.svg</span><span>)</span></span></div></div></code></pre><div><div></div><div></div></div></figure></div><p></p><figure><img src="/columbina/moon.svg" alt="月牙旁的一颗星" /><figcaption>月牙旁的一颗星</figcaption></figure><p></p></section>
+<section><h2>添加提示框<a href="#添加提示框"><span>#</span></a></h2><p>Columbina 沿用了 Firefly 的提示框语法。把标题写进方括号，末尾另起一行，用三个冒号结束。</p><div><figure><figcaption></figcaption><pre><code><div><div><div>1</div></div><div><span>:::tip</span><span>[</span><span>发布前检查</span><span>]</span></div></div><div><div><div>2</div></div><div><span>确认封面能正常加载，再把草稿标记改成 </span><span><span>`</span><span>draft: false</span><span>`</span></span><span>。</span></div></div><div><div><div>3</div></div><div><span>:::</span></div></div></code></pre><div><div></div><div></div></div></figure></div><div><div><div></div><div>发布前检查</div></div><div><p>确认封面能正常加载，再把草稿标记改成 <code>draft: false</code>。</p></div></div><p>把 <code>tip</code> 换成 <code>note</code>、<code>info</code>、<code>warning</code> 或 <code>danger</code>，提示框也会随之变化。</p></section>
+<section><h2>展示代码<a href="#展示代码"><span>#</span></a></h2><p>在第一行的三个反引号后写上语言名称。下面的 <code>ts</code> 表示 TypeScript。</p><div><figure><figcaption></figcaption><pre><code><div><div><div>1</div></div><div><span>```ts</span></div></div><div><div><div>2</div></div><div><span>const</span><span> </span><span>title</span><span><span> </span><span>=</span><span> </span></span><span>"Columbina"</span><span>;</span></div></div><div><div><div>3</div></div><div><span><span>console</span><span>.</span></span><span>log</span><span><span>(</span><span>title</span><span>);</span></span></div></div><div><div><div>4</div></div><div><span>```</span></div></div></code></pre><div><div></div><div></div></div></figure></div><div><figure><figcaption></figcaption><pre><code><div><div><div>1</div></div><div><span>const</span><span> </span><span>title</span><span> </span><span>=</span><span> </span><span>"Columbina"</span><span>;</span></div></div><div><div><div>2</div></div><div><span><span>console</span><span>.</span></span><span>log</span><span><span>(</span><span>title</span><span>);</span></span></div></div></code></pre><div><div></div><div></div></div></figure></div><p>如果你也要像本文一样展示一整段 Markdown 源码，外层可以用四个反引号包住内层的三个反引号。</p></section>]]></content>
     </entry>
 </feed>
