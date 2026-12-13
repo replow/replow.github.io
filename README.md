@@ -31,9 +31,12 @@ pnpm dev
 | --- | --- |
 | 站名、网址、语言、页面开关 | `src/config/siteConfig.ts`，发布前务必替换 `https://example.com` |
 | 昵称、头像、个人链接 | `src/config/profileConfig.ts` |
+| 侧栏与抽屉菜单 | `src/config/navBarConfig.ts`、`src/config/sidebarConfig.ts`、`src/styles/reading-rail.css` |
 | 标题与横幅 | `src/config/backgroundWallpaper.ts` |
 | 日夜配色、卡片、手机裁切 | `src/styles/columbina.css` |
 | 文章、动态、关于页 | `src/content/posts/`、`src/content/dynamic/`、`src/content/spec/about.md` |
+
+桌面左栏和手机抽屉共用菜单。文章页默认打开目录，有系列时会显示篇目进度。移除示例文章后，请同步修改导航中的「使用指南」和关于页的链接。
 
 替换上表两张横幅时保留原文件名，深色模式会自动切换。更改图片路径时请同步修改样式表中的选择器和图片地址。上线前请检查示例文章、相册、音乐和外部链接，按需替换或关闭。评论和打赏默认关闭。
 

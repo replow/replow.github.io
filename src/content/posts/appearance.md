@@ -20,7 +20,7 @@ seriesOrder: 3
 | --- | --- | --- |
 | 浏览器标签和站点简介 | `siteConfig.ts` | `title`、`subtitle`、`description` |
 | 导航栏左上角 | `siteConfig.ts` | `navbar.title`、`navbar.logo` |
-| 首页大标题和副标题 | `backgroundWallpaper.ts` | `common.homeText.title`、`common.homeText.subtitle` |
+| 首页大标题和副标题 | `backgroundWallpaper.ts` | `common.homeText.kicker`、`common.homeText.title`、`common.homeText.subtitle` |
 | 个人资料卡 | `profileConfig.ts` | `name`、`bio`、`avatar`、`links` |
 | 侧栏位置与组件 | `sidebarConfig.ts` | `position`、`leftComponents`、`rightComponents` |
 

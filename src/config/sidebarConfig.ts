@@ -2,6 +2,10 @@ import type { SidebarLayoutConfig } from "../types/sidebarConfig";
 
 /**
  * 侧边栏布局配置
+ * Columbina 默认的 left 模式使用 ReadingRail.astro。资料、公告、分类和标签
+ * 读取下方组件开关，导航来自 navBarConfig，最近动态使用 pages.dynamic。
+ * 文章目录、系列和日历由侧栏按内容生成，音乐播放器保留在顶部导航。
+ * 其他桌面布局沿用 Firefly 的组件排列。
  */
 export const sidebarLayoutConfig: SidebarLayoutConfig = {
 	// 是否启用侧边栏功能
@@ -48,7 +52,7 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 			// 组件类型：公告组件
 			type: "announcement",
 			// 是否启用该组件
-			enable: false,
+			enable: true,
 			// 组件位置
 			position: "top",
 			// 是否在文章详情页显示
@@ -114,7 +118,7 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 			// 组件类型：最新动态组件
 			type: "dynamic",
 			// 是否启用该组件
-			enable: true,
+			enable: false,
 			// 组件位置
 			position: "top",
 			// 是否在文章详情页显示
@@ -280,7 +284,7 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 			// 组件类型：最新动态组件
 			type: "dynamic",
 			// 是否启用该组件
-			enable: true,
+			enable: false,
 			// 是否在文章详情页显示
 			showOnPostPage: true,
 			// 组件专属配置
