@@ -48,7 +48,7 @@ export const siteConfig: SiteConfig = {
 	subtitle: "月下的歌声",
 
 	// 站点 URL
-	site_url: "https://replow.github.io",
+	site_url: "https://www.columbina.cv",
 
 	// 站点描述
 	description: "Columbina 主题使用指南，涵盖文章写作、外观配置与部署。",

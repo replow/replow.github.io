@@ -54,7 +54,7 @@ jobs:
           test -s output/index.html
           test -s output/pagefind/pagefind.js
           touch output/.nojekyll
-          rsync -a --delete --exclude='/.git' --exclude='/.github' --exclude='/CNAME' \
+          rsync -a --delete --exclude='/.git' --exclude='/.github' --filter='P /CNAME' \
             --exclude='/README.md' --exclude='/LICENSE*' output/ published/
           cd published
           git config user.name "github-actions[bot]"
