@@ -24,7 +24,7 @@ export const profileConfig: ProfileConfig = {
 		{
 			name: "GitHub",
 			icon: "fa7-brands:github",
-			url: "https://github.com/replow/columbina-astro",
+			url: "https://github.com/replow/replow.github.io/tree/theme",
 			showName: false,
 		},
 		{

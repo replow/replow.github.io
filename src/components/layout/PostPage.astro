@@ -40,23 +40,28 @@ const coverPositionClass =
 >
   {
     page.data.map((entry: PostEntry, index: number) => (
-      <PostCard
-        entry={entry}
-        title={entry.data.title}
-        tags={entry.data.tags}
-        category={entry.data.category}
-        published={entry.data.published}
-        updated={entry.data.updated}
-        url={getPostUrlBySlug(entry.id)}
-        image={entry.data.image}
-        description={entry.data.description}
-        draft={entry.data.draft}
-        pinned={entry.data.pinned}
-        password={!!entry.data.password}
-        loading={index < 2 ? "eager" : "lazy"}
-        class:list="onload-animation post-card-item"
-        style={`animation-delay: calc(var(--content-delay) + ${delay++ * interval}ms);`}
-      />
+      <>
+        {(index === 0 || entry.data.pinned !== page.data[index - 1].data.pinned) && (
+          <h2 class="moon-section">{entry.data.pinned ? "置顶文章" : "文章列表"}</h2>
+        )}
+        <PostCard
+          entry={entry}
+          title={entry.data.title}
+          tags={entry.data.tags}
+          category={entry.data.category}
+          published={entry.data.published}
+          updated={entry.data.updated}
+          url={getPostUrlBySlug(entry.id)}
+          image={entry.data.image || "/columbina/avatar.webp"}
+          description={entry.data.description}
+          draft={entry.data.draft}
+          pinned={entry.data.pinned}
+          password={!!entry.data.password}
+          loading={index < 2 ? "eager" : "lazy"}
+          class:list="onload-animation post-card-item"
+          style={`animation-delay: calc(var(--content-delay) + ${delay++ * interval}ms);`}
+        />
+      </>
     ))
   }
 </div>
@@ -334,7 +339,7 @@ const coverPositionClass =
 <style is:global>
   .post-grid-auto {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(var(--post-card-min-width, 320px), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--post-card-min-width, 320px)), 1fr));
     gap: 1rem;
   }
 

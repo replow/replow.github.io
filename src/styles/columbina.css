@@ -177,3 +177,132 @@ html.enable-card-border .card-base {
 		height: var(--banner-height-home) !important;
 	}
 }
+
+/* 首页分区与侧栏 */
+.moon-section {
+	grid-column: 1 / -1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1.2rem;
+	font: 600 1.12rem/1.5 var(--moon-serif);
+	letter-spacing: 0.2em;
+	color: var(--moon-muted);
+	margin: 0.75rem 0 0.3rem;
+}
+.moon-section::before,
+.moon-section::after {
+	content: "";
+	height: 1px;
+	flex: 1;
+	background: var(--line-divider);
+}
+#post-list-container {
+	background: var(--card-bg);
+	box-shadow: 0 6px 25px var(--moon-shadow);
+	border-radius: var(--radius-large);
+	padding: 0.8rem clamp(1rem, 2.2vw, 2rem) 2rem;
+}
+#post-list-container .post-card-wrapper {
+	box-shadow: 0 4px 15px var(--moon-shadow);
+}
+#post-list-container .post-card-image img {
+	object-position: 78% center !important;
+}
+#post-list-container [data-article="dawn-and-moonlight"] img {
+	object-position: 15% center !important;
+}
+#post-list-container .pinned-btn {
+	display: none;
+}
+.moon-profile > a:first-child {
+	width: 7.5rem;
+	margin-top: 1.2rem;
+}
+.moon-counts {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	padding-block: 1rem;
+}
+.moon-counts a {
+	font-size: 0.85rem;
+	color: var(--moon-muted);
+	text-align: center;
+}
+.moon-counts a + a {
+	border-left: 1px solid var(--line-divider);
+}
+.moon-counts strong {
+	display: block;
+	font: 600 1.35rem/1.45 var(--moon-serif);
+	color: var(--deep-text);
+}
+.moon-links {
+	border-top: 1px solid var(--line-divider);
+	padding: 0.5rem 0 0;
+}
+.moon-links a {
+	display: flex;
+	align-items: center;
+	gap: 0.9rem;
+	color: var(--moon-body);
+	padding: 0.65rem 1.25rem;
+	border-radius: 0.65rem;
+}
+.moon-links svg {
+	color: var(--primary);
+	font-size: 1.25rem;
+}
+.moon-links a:hover,
+.moon-links a:focus-visible,
+.moon-counts a:hover strong {
+	background-color: var(--btn-regular-bg);
+	color: var(--primary);
+}
+
+/* 按文章顺序交替排图。分区标题不计入序号。 */
+@media (min-width: 992px) {
+	#post-list-container.list-mode .has-cover .post-card-image {
+		inset: 0 auto 0 0 !important;
+		width: 43% !important;
+		border-radius: 0 !important;
+		clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+	}
+	#post-list-container.list-mode .has-cover .post-card-content {
+		width: 57% !important;
+		padding: 1.35rem 1.5rem 1.35rem 0.6rem !important;
+		margin-left: auto;
+	}
+	#post-list-container.list-mode .has-cover:nth-of-type(even) .post-card-image {
+		inset: 0 0 0 auto !important;
+		clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+	}
+	#post-list-container.list-mode .has-cover:nth-of-type(even) .post-card-content {
+		padding: 1.35rem 0.6rem 1.35rem 1.5rem !important;
+		margin-left: 0;
+	}
+	#post-list-container.list-mode .post-card-title::before {
+		display: none !important;
+	}
+	#post-list-container.list-mode .post-card-title {
+		font-size: 1.4rem !important;
+		margin-bottom: 0.45rem !important;
+	}
+	#post-list-container.list-mode .card-header-meta {
+		order: -1;
+		margin-bottom: 0.5rem;
+	}
+	#post-list-container .description {
+		padding-right: 0;
+		line-height: 1.7;
+	}
+}
+@media (max-width: 767px) {
+	#post-list-container {
+		padding: 0.4rem 0.7rem 1rem;
+	}
+	.moon-links {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+	}
+}

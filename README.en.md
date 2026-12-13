@@ -8,6 +8,6 @@ Use Node.js 24 and pnpm 12.23.0. Run `pnpm install --frozen-lockfile`, then `pnp
 
 Set your URL in `src/config/siteConfig.ts`, edit `src/config/profileConfig.ts`, and replace the examples under `src/content`. Keep the two image paths in the Chinese guide when replacing banners. Theme styles live in `src/styles/columbina.css`.
 
-For root-level GitHub Pages hosting, fork to `username.github.io`, select GitHub Actions in Settings → Pages, enable workflows and push to `main`. The deployment workflow skips the theme repository.
+For root-level GitHub Pages hosting, clone only the `theme` branch as shown above in the Chinese guide, rename the local branch to `main`, create a new `username.github.io` repository, select GitHub Actions in Settings → Pages, enable workflows and push to `main`. The deployment workflow skips the theme repository.
 
 Code uses the [MIT license](LICENSE). This unofficial fan theme includes AI-generated Columbina artwork. Character designs, third-party images, fonts and music remain subject to their respective rights. Review or replace these assets before publishing.

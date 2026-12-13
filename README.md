@@ -13,8 +13,10 @@
 安装 Node.js 24 和 pnpm 12.23.0 后执行以下命令。
 
 ```sh
-git clone https://github.com/replow/columbina-astro.git
+git clone --single-branch --branch theme https://github.com/replow/replow.github.io.git columbina-astro
 cd columbina-astro
+git branch -m main
+git remote rename origin upstream
 pnpm install --frozen-lockfile
 pnpm dev
 ```
@@ -35,9 +37,9 @@ pnpm dev
 
 ## 使用 GitHub Pages
 
-1. Fork 此仓库并将副本命名为 `用户名.github.io`。若仓库已存在，先备份并合并已有内容。
+1. 按上文克隆 `theme` 分支。在 GitHub 创建空仓库 `用户名.github.io`，执行 `git remote add origin https://github.com/用户名/用户名.github.io.git`。若仓库已存在，先备份并合并已有内容。
 2. 在 Settings → Pages 中选择 GitHub Actions。在 Actions 中启用工作流。
-3. 将 `site_url` 设为 `https://用户名.github.io`，提交到 `main`。工作流会构建并部署 `dist/`。主题仓库自身不会部署。
+3. 将 `site_url` 设为 `https://用户名.github.io`，提交更改后执行 `git push -u origin main`。工作流会构建并部署 `dist/`。主题仓库自身不会部署。
 
 工作流面向根域名部署。若使用项目子路径，需要另行配置 Astro 的 `base` 和静态资源路径。
 
