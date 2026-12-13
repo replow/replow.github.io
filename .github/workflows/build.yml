@@ -63,6 +63,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Include the code group fixture in the test build only
+        if: matrix.node == 22
+        run: cp tests/fixtures/code-examples.md src/content/posts/
+
       - name: Run Astro Build
         run: pnpm astro build
 
