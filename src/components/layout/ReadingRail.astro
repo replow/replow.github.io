@@ -1,0 +1,124 @@
+---
+import { getCollection } from "astro:content";
+import { Icon } from "astro-icon/components";
+import ImageWrapper from "@/components/common/ImageWrapper.astro";
+import { sidebarLayoutConfig, siteConfig } from "@/config";
+import { announcementConfig } from "@/config/announcementConfig";
+import { profileConfig } from "@/config/profileConfig";
+import {
+	getCategoryList,
+	getSortedPosts,
+	getTagList,
+} from "@/utils/content-utils";
+import { encodeMailto, MAILTO_ONCLICK_SCRIPT } from "@/utils/email-utils";
+import { resolveNavMenuLinks } from "@/utils/nav-menu-utils";
+import { getPostUrlBySlug, getTagUrl, url } from "@/utils/url-utils";
+
+interface Props {
+	drawer?: boolean;
+}
+const { drawer = false } = Astro.props;
+const [posts, categories, tags, updates] = await Promise.all([
+	getSortedPosts(),
+	getCategoryList(),
+	getTagList(),
+	getCollection("dynamic"),
+]);
+const links = resolveNavMenuLinks();
+const show = (type: string) =>
+	sidebarLayoutConfig.leftComponents.some((c) => c.type === type && c.enable);
+const stats = [
+	["文章", "/archive/", posts.length],
+	["分类", "/categories/", categories.length],
+	["标签", "/tags/", tags.length],
+] as const;
+const dates = posts.map((p) => [
+	p.data.published.toISOString().slice(0, 10),
+	getPostUrlBySlug(p.id),
+	p.data.title,
+]);
+const latest = updates
+	.sort((a, b) => b.data.published.getTime() - a.data.published.getTime())
+	.slice(0, 2);
+const chips = [
+	{ key: "categories", title: "分类", items: categories },
+	{
+		key: "tags",
+		title: "标签",
+		items: tags.map((t) => ({ ...t, url: getTagUrl(t.name) })),
+	},
+];
+---
+<aside id={drawer ? "drawer-rail" : "left-sidebar"} class="reading-rail" aria-label="博客侧栏">
+  <div class="rail-tabs" hidden>
+    <button data-panel="info">站点</button>
+    <button data-panel="toc">目录</button>
+    <button data-panel="series">系列</button>
+  </div>
+  <div class="rail-scroll">
+    <div data-pane="info">
+      {show("profile") && <>
+        <div class="rail-identity">
+          <a class="rail-avatar" href={url("/about/")} aria-label="关于我">
+            <ImageWrapper src={profileConfig.avatar || ""} alt={profileConfig.name} class="profile-avatar-image size-full" widths={[256]} sizes="120px" loading="eager" />
+            <span aria-hidden="true"></span>
+          </a>
+          <div>
+            <strong>{profileConfig.name}</strong>
+            <p>{profileConfig.bio}</p>
+            <div class="rail-social">
+              {profileConfig.links.map(item => {
+                const mail = item.url.startsWith("mailto:");
+                return <a title={item.name} aria-label={item.name} href={mail ? "#" : item.url} data-encoded-email={mail ? encodeMailto(item.url) : undefined} onclick={mail ? MAILTO_ONCLICK_SCRIPT : undefined} rel="me noopener" target={mail ? undefined : "_blank"}>
+                  <Icon name={item.icon} />{item.showName && item.name}
+                </a>
+              })}
+            </div>
+          </div>
+        </div>
+        <nav class="rail-counts" aria-label="文章统计">
+          {stats.map(([label, path, count])=><a href={url(path)}><b>{count}</b>{label}</a>)}
+        </nav>
+      </>}
+      <nav class="rail-nav" aria-label="站点导航">
+        {links.map(link=>link.children?.length ? (
+          <details>
+            <summary>{link.icon && <Icon name={link.icon} />}{link.name}<Icon class="rail-arrow" name="material-symbols:keyboard-arrow-down-rounded" /></summary>
+            <div>{link.children.map(sub=>
+              <a href={sub.external ? sub.url : url(sub.url)} target={sub.external ? "_blank" : undefined} rel={sub.external ? "noopener" : undefined}>
+                {sub.icon && <Icon name={sub.icon}/>}{sub.name}
+              </a>
+            )}</div>
+          </details>
+        ) : <a href={link.external ? link.url : url(link.url)}>{link.icon && <Icon name={link.icon}/>}{link.name}</a>)}
+      </nav>
+      {show("announcement") && announcementConfig.content && <section>
+        <h3><Icon name="material-symbols:campaign-outline"/>{announcementConfig.title || "公告"}</h3>
+        <p>{announcementConfig.content}</p>
+      </section>}
+      {chips.map(group => show(group.key) && group.items.length > 0 && <section>
+        <h3>{group.title}</h3>
+        <div class="rail-chips">{group.items.map(item=><a href={item.url}>{item.name}<small>{item.count}</small></a>)}</div>
+      </section>)}
+      {siteConfig.pages.dynamic && latest.length > 0 && <section>
+        <h3><a href={url("/dynamic/")}>最近动态 →</a></h3>
+        {latest.map(update=><a class="rail-update" href={url("/dynamic/")}>
+          <span>{update.body?.trim().split("\n")[0]}</span>
+          <time>{update.data.published.toISOString().slice(0,10)}</time>
+        </a>)}
+      </section>}
+      {dates.length > 0 && <section class="rail-calendar" data-dates={JSON.stringify(dates)}>
+        <h3><button aria-label="上个月">‹</button><span aria-live="polite"></span><button aria-label="下个月">›</button></h3>
+        <div class="rail-days"></div>
+        <div class="rail-day-posts" aria-live="polite"></div>
+      </section>}
+    </div>
+    <nav data-pane="toc" aria-label="文章目录" hidden></nav>
+    <nav data-pane="series" aria-label="系列文章" hidden></nav>
+  </div>
+  <div class="rail-progress"></div>
+</aside>
+
+<script>
+  import "@/utils/reading-rail";
+</script>

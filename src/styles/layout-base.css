@@ -109,7 +109,7 @@
     display: block;
   }
   @media (max-width: 1023px) {
-    html[data-wallpaper-mode="banner"] body:not(.is-home) #wallpaper-wrapper {
+    html[data-wallpaper-mode="banner"] body:not(.is-home):not(:has(.banner-post-meta-overlay)) #wallpaper-wrapper {
       display: none !important;
     }
   }

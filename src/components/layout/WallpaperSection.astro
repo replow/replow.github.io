@@ -562,6 +562,9 @@ const wallpaperPosition = state.isFullscreenMode
          是否显示交给 CSS（body.is-home + fullscreen 模式才 display:flex） -->
     {(state.isFullscreenMode || state.isWallpaperSwitchable) && <ScrollDownIndicator />}
 
+    <div class="moon-petals" aria-hidden="true">
+      {Array.from({length:16}, (_,i)=><i style={`left:${(i*37)%100}%;animation-delay:-${i*2.6}s;animation-duration:${10+i%6*2}s`}></i>)}
+    </div>
     <!-- Water waves effect - 如果允许切换或任一设备启用则渲染 -->
     {state.shouldRenderWaves ? (
     <div class={`waves absolute -bottom-px h-[10vh] max-h-37.5 min-h-12.5 w-full md:h-[15vh]

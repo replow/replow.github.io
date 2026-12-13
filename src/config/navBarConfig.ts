@@ -10,128 +10,62 @@ import {
 // NavBar Configuration - Dynamically generate navigation bar links based on order
 // ============================================================================
 const getDynamicNavBarConfig = (): NavBarConfig => {
-	// 基础导航栏链接
-	const links: NavBarLink[] = [];
-
-	// 主页
-	links.push(LinkPresets.Home);
-
-	// 文章及其子菜单
-	links.push({
-		name: "文章",
-		url: "#",
-		icon: "material-symbols:article",
-		children: [
-			// 归档
-			LinkPresets.Archive,
-
-			// 分类
-			LinkPresets.Categories,
-
-			// 标签
-			LinkPresets.Tags,
-
-			// 系列
-			LinkPresets.Series,
-		],
-	});
-
-	//社交及其子菜单
-	links.push({
-		name: "社交",
-		url: "#",
-		icon: "material-symbols:group",
-		children: [
-			// 友链
-			LinkPresets.Friends,
-
-			// 留言
-			LinkPresets.Guestbook,
-		],
-	});
-
-	// 我的及其子菜单
-	links.push({
-		name: "我的",
-		url: "#",
-		icon: "material-symbols:person",
-		children: [
-			// 动态
-			LinkPresets.Dynamic,
-
-			// 项目
-			LinkPresets.Projects,
-
-			// 相册
-			LinkPresets.Gallery,
-
-			// 书签导航
-			LinkPresets.Booknav,
-
-			// 哔哩哔哩追番
-			LinkPresets.Bilibili,
-
-			// 番组计划
-			LinkPresets.Bangumi,
-
-			// VNDB
-			LinkPresets.VNDB,
-
-			// MyAnimeList
-			LinkPresets.MAL,
-		],
-	});
-
-	// 关于及其子菜单
-	links.push({
-		name: "关于",
-		url: "#",
-		icon: "material-symbols:info",
-		children: [
-			// 打赏
-			LinkPresets.Sponsor,
-
-			// 关于页面
-			LinkPresets.About,
-		],
-	});
-
-	// 自定义导航栏链接
-	links.push({
-		name: "链接",
-		url: "#",
-		icon: "material-symbols:link",
-		// 子菜单
-		children: [
-			{
-				name: "GitHub",
-				url: "https://github.com/replow",
-				external: true,
-				icon: "fa7-brands:github",
-			},
-			{
-				name: "Firefly 上游",
-				url: "https://gitee.com/CuteLeaf/Firefly",
-				external: true,
-				icon: "fa7-brands:gitee",
-			},
-			{
-				name: "Firefly文档",
-				url: "https://docs-firefly.cuteleaf.cn",
-				external: true,
-				icon: "material-symbols:docs",
-			},
-		],
-	});
-
-	// 文档链接
-	// links.push({
-	// 	name: "文档",
-	// 	url: "https://docs-firefly.cuteleaf.cn",
-	// 	external: true,
-	// 	icon: "material-symbols:docs",
-	// });
-
+	const links: NavBarLink[] = [
+		LinkPresets.Home,
+		{
+			name: "文章",
+			icon: "material-symbols:article-outline",
+			url: "#",
+			children: [LinkPresets.Archive, LinkPresets.Categories, LinkPresets.Tags],
+		},
+		{
+			name: "阅读",
+			icon: "material-symbols:menu-book-outline",
+			url: "#",
+			children: [
+				LinkPresets.Series,
+				{
+					name: "使用指南",
+					url: "/posts/welcome/",
+					icon: "material-symbols:auto-stories-outline",
+				},
+				LinkPresets.Booknav,
+				LinkPresets.Bilibili,
+				LinkPresets.Bangumi,
+				LinkPresets.MAL,
+				LinkPresets.VNDB,
+			],
+		},
+		{
+			name: "发现",
+			icon: "material-symbols:explore-outline",
+			url: "#",
+			children: [
+				LinkPresets.Dynamic,
+				LinkPresets.Gallery,
+				LinkPresets.Friends,
+				LinkPresets.Projects,
+				LinkPresets.Guestbook,
+				{
+					name: "主题源码",
+					icon: "fa7-brands:github",
+					url: "https://github.com/replow/replow.github.io/tree/theme",
+					external: true,
+				},
+			],
+		},
+		{
+			name: "站点",
+			icon: "material-symbols:language",
+			url: "#",
+			children: [
+				LinkPresets.About,
+				LinkPresets.Sponsor,
+				{ name: "RSS 订阅", icon: "fa7-solid:rss", url: "/rss/" },
+				{ name: "Atom 订阅", icon: "fa7-solid:atom", url: "/atom/" },
+			],
+		},
+	];
 	return { links } as NavBarConfig;
 };
 
