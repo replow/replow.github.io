@@ -31,17 +31,41 @@ jobs:
           path: dist
           include-hidden-files: true
 
-  deploy:
+  publish:
     needs: build
     runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/site'
     permissions:
+      contents: write
       pages: write
-      id-token: write
-      contents: read
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          path: published
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: github-pages
+          path: artifact
+      - name: Update generated files on the Pages source branch
+        run: |
+          mkdir output
+          tar -xf artifact/artifact.tar -C output
+          test -s output/index.html
+          test -s output/pagefind/pagefind.js
+          touch output/.nojekyll
+          rsync -a --delete --exclude='/.git' --exclude='/.github' --exclude='/CNAME' \
+            --exclude='/README.md' --exclude='/LICENSE*' output/ published/
+          cd published
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          if ! git diff --cached --quiet; then
+            git commit -m "build: publish site ${GITHUB_SHA}"
+            git push origin HEAD:main
+          fi
+      # GITHUB_TOKEN pushes do not trigger legacy Pages builds.
+      - name: Request a Pages build from main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

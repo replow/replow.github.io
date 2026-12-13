@@ -2,7 +2,7 @@
 
 https://replow.github.io/
 
-站点源码在 `site` 分支，发布工作流使用 Node.js 24 和项目锁定的 pnpm。提交到该分支会构建并发布站点。GitHub Pages 的 Source 建议设为 GitHub Actions。
+站点源码在 `site` 分支，发布工作流使用 Node.js 24 和项目锁定的 pnpm。提交到该分支会构建静态站，更新 main 分支并请求 Pages 发布。请保持 Settings → Pages 的 Source 为 Deploy from a branch，分支为 main，目录为根目录。main 仅存放生成文件和保留的项目说明、许可证、CNAME 及 .github 配置。
 
 主题与网站共享 Git 历史。更新主题时先保存站点改动，再在站点源码目录执行以下命令。首次同步时添加远程仓库即可。
 
