@@ -2,15 +2,20 @@
 title: 月下的歌声
 published: 2026-12-13
 pinned: true
-description: 欢迎来到 Replow 的博客。这里有两张风景相同、光线不同的画。
-tags: [Columbina, Astro]
+description: 欢迎来到 Replow 的博客。沿湖走一段，听一首没唱完的歌，再看看这片湖是怎么从清晨走到夜晚的。
+tags: [哥伦比娅, Columbina]
 category: 本站
 image: /columbina/dawn.webp
 slug: welcome
 ---
 
-在页面右上角点一下太阳或月亮，湖面就会从晨光转入夜色。选「跟随系统」，两幅画会随设备的外观一起切换。
+欢迎来到 [Replow](https://github.com/replow) 的博客。
 
-这里是 [Replow](https://github.com/replow) 的个人博客。站点使用基于 Firefly 的 Columbina Astro 主题，由 GitHub Pages 托管。
+湖边有一座小小的码头，船头挂着一口钟。每当哥伦比娅唱到最后一句，钟就响了。想知道她和船夫在等什么，可以先读这篇同人短篇[《哥伦比娅与最后一个音》](/posts/the-last-note/)。
 
-站内的 Firefly 指南和 Markdown 示例来自上游主题，保留下来供排版时参考。
+如果你对这片湖的颜色更感兴趣，点一下右上角的太阳或月亮。晨曦和月夜各有一张横幅，选「跟随系统」就能让它们随设备的外观一起切换。
+
+## 月下手记
+
+- [同一片湖的两种光](/posts/dawn-and-moonlight/) 里藏着一个小小的观察游戏，先找出湖对岸的塔尖。
+- [给月亮留一点位置](/posts/framing-the-moon/) 讲的是怎么把一张很宽的图装进手机屏幕，又让标题和人物都看得清。
